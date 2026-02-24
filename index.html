@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Poll Extension — Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #111;
+            background: #fff;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: #fafafa;
+            border-right: 1px solid #e0e0e0;
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        nav .logo {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 16px;
+        }
+
+        nav .logo h2 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        nav .logo span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 8px 24px;
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: #111;
+            background: #f0f0f0;
+        }
+
+        nav ul li a.active {
+            color: #111;
+            font-weight: 600;
+            border-left-color: #111;
+            background: #f0f0f0;
+        }
+
+        nav ul li.section-title {
+            padding: 16px 24px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 260px;
+            max-width: 800px;
+            padding: 48px 48px 120px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 56px;
+            margin-bottom: 16px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+            letter-spacing: -0.3px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            border: 1px solid #e8e8e8;
+        }
+
+        pre {
+            background: #111;
+            color: #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        ul, ol {
+            margin: 12px 0 20px 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        th {
+            font-weight: 600;
+            background: #fafafa;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #555;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-required { background: #111; color: #fff; }
+        .badge-optional { background: #e8e8e8; color: #555; }
+
+        .callout {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .callout-info {
+            background: #f5f5f5;
+            border-left: 3px solid #111;
+        }
+
+        .callout-warning {
+            background: #f5f5f5;
+            border-left: 3px solid #999;
+        }
+
+        .callout-tip {
+            background: #f5f5f5;
+            border-left: 3px solid #555;
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .file-tree {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .file-tree .folder { color: #111; font-weight: 600; }
+        .file-tree .file { color: #555; }
+        .file-tree .comment { color: #999; font-style: italic; }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: #111;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .step-content h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+        }
+
+        .diagram {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 20px 0;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            nav { display: none; }
+            main { margin-left: 0; padding: 24px; }
+        }
+
+        /* Scroll highlight */
+        :target {
+            scroll-margin-top: 24px;
+        }
+
+        /* Footer */
+        footer {
+            margin-left: 260px;
+            padding: 24px 48px;
+            border-top: 1px solid #e0e0e0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            footer { margin-left: 0; padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>📊 Email Poll</h2>
+        <span>Extension Documentation</span>
+    </div>
+    <ul>
+        <li class="section-title">Getting Started</li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#quick-start">Quick Start</a></li>
+
+        <li class="section-title">Usage</li>
+        <li><a href="#creating-polls">Creating Polls</a></li>
+        <li><a href="#inserting-polls">Inserting into Emails</a></li>
+        <li><a href="#reusing-polls">Reusing Polls</a></li>
+        <li><a href="#responding">Responding to Polls</a></li>
+        <li><a href="#viewing-results">Viewing Results</a></li>
+        <li><a href="#exporting">Exporting Data</a></li>
+
+        <li class="section-title">Supported Platforms</li>
+        <li><a href="#email-clients">Email Clients</a></li>
+        <li><a href="#rich-editors">Rich Text Editors</a></li>
+
+        <li class="section-title">Cloud Storage</li>
+        <li><a href="#catalyst-setup">Zoho Catalyst Setup</a></li>
+        <li><a href="#db-tables">Database Tables</a></li>
+        <li><a href="#syncing">Syncing Data</a></li>
+
+        <li class="section-title">Technical</li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#file-structure">File Structure</a></li>
+        <li><a href="#data-flow">Data Flow</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+
+        <li class="section-title">Troubleshooting</li>
+        <li><a href="#common-issues">Common Issues</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <!-- OVERVIEW -->
+    <h1 id="overview">Email Poll Extension</h1>
+    <p class="subtitle">Create, distribute, and manage polls directly in your emails.</p>
+
+    <p>Email Poll Extension is a browser extension that lets you embed interactive polls in email compose windows. Recipients can respond directly, and all responses are captured with metadata and stored locally or in a Zoho Catalyst cloud database.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li><strong>Create polls</strong> with multiple options — single or multi-select</li>
+        <li><strong>Insert into any email client</strong> — Gmail, Zoho Mail, Outlook, and custom apps</li>
+        <li><strong>Auto-capture respondent data</strong> — email, name, timezone, device info</li>
+        <li><strong>View consolidated results</strong> — progress bars, respondent list, CSV export</li>
+        <li><strong>Cloud storage</strong> — sync to Zoho Catalyst for centralized data</li>
+        <li><strong>Reuse polls</strong> — insert previously created polls without recreating</li>
+        <li><strong>Per-user isolation</strong> — each creator sees only their own polls</li>
+    </ul>
+
+    <!-- INSTALLATION -->
+    <h2 id="installation">Installation</h2>
+
+    <h3>Chrome / Edge</h3>
+
+    <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+            <h4>Download the extension</h4>
+            <p>Clone or download the extension folder to your computer.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+            <h4>Open Extensions Page</h4>
+            <p>Navigate to <code>chrome://extensions/</code> (Chrome) or <code>edge://extensions/</code> (Edge).</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+            <h4>Enable Developer Mode</h4>
+            <p>Toggle the <strong>Developer mode</strong> switch in the top-right corner.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+            <h4>Load the Extension</h4>
+            <p>Click <strong>"Load unpacked"</strong> and select the <code>Poll Extension</code> folder.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+            <h4>Pin the Extension</h4>
+            <p>Click the puzzle icon in the toolbar and pin "Email Poll" for easy access.</p>
+        </div>
+    </div>
+
+    <!-- QUICK START -->
+    <h2 id="quick-start">Quick Start</h2>
+
+    <p>Get your first poll running in under 2 minutes:</p>
+
+    <ol>
+        <li>Click the extension icon in your browser toolbar</li>
+        <li>Enter your email in the identity bar at the top and click <strong>Save</strong></li>
+        <li>Type your poll question (e.g., "What day works for the meeting?")</li>
+        <li>Add options (e.g., "Monday", "Tuesday", "Wednesday")</li>
+        <li>Open your email client and start composing a new email</li>
+        <li>Click <strong>Create & Insert New Poll</strong></li>
+        <li>Send the email — recipients can respond directly!</li>
+    </ol>
+
+    <!-- CREATING POLLS -->
+    <h2 id="creating-polls">Creating Polls</h2>
+
+    <h3>Poll Settings</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Setting</th>
+                <th>Description</th>
+                <th>Default</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Poll Question</strong></td>
+                <td>The question displayed to recipients</td>
+                <td><span class="badge badge-required">Required</span></td>
+            </tr>
+            <tr>
+                <td><strong>Options</strong></td>
+                <td>Choices for respondents (minimum 2)</td>
+                <td><span class="badge badge-required">Required</span></td>
+            </tr>
+            <tr>
+                <td><strong>Allow Multiple</strong></td>
+                <td>Let respondents select more than one option</td>
+                <td>Off</td>
+            </tr>
+            <tr>
+                <td><strong>Require Email</strong></td>
+                <td>Require respondent identification</td>
+                <td>On</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Creator Identity</h3>
+
+    <p>Before creating polls, you need to set your email identity. This links polls to your account so only you can see your polls and results.</p>
+
+    <div class="callout callout-info">
+        <strong>Auto-Detection</strong>
+        If you're on Gmail or Zoho Mail, the extension auto-detects your email and saves it automatically. No manual entry needed.
+    </div>
+
+    <!-- INSERTING POLLS -->
+    <h2 id="inserting-polls">Inserting Polls into Emails</h2>
+
+    <p>The extension supports multiple insertion methods depending on the email client:</p>
+
+    <h3>Standard Email Clients (Gmail, Zoho, Outlook)</h3>
+    <ol>
+        <li>Open a compose window in your email client</li>
+        <li>Click inside the message body</li>
+        <li>Click the extension icon and create/select a poll</li>
+        <li>Click <strong>Insert</strong> — the poll appears in your email</li>
+    </ol>
+
+    <h3>Rich Text Editors (Quill.js, TinyMCE, etc.)</h3>
+    <p>For applications using rich text editors like Quill.js, the extension creates a text-based preview with encoded poll data. When recipients open the email with the extension installed, it renders the full interactive poll.</p>
+
+    <div class="callout callout-warning">
+        <strong>Note</strong>
+        Rich text editors like Quill.js sanitize HTML aggressively. The poll preview may look different in the composer vs. what recipients see.
+    </div>
+
+    <!-- REUSING POLLS -->
+    <h2 id="reusing-polls">Reusing Previous Polls</h2>
+
+    <p>You don't need to create a new poll every time. The extension remembers all your previous polls:</p>
+
+    <ol>
+        <li>Open the extension popup</li>
+        <li>In the <strong>"Use Existing Poll"</strong> dropdown, select a previous poll</li>
+        <li>Click <strong>Insert Selected Poll</strong></li>
+    </ol>
+
+    <p>The dropdown shows the poll question, response count, and creation date for each poll.</p>
+
+    <!-- RESPONDING -->
+    <h2 id="responding">Responding to Polls</h2>
+
+    <p>Recipients can respond to polls by:</p>
+
+    <ol>
+        <li>Opening the email containing the poll</li>
+        <li>Selecting their choice(s) using radio buttons or checkboxes</li>
+        <li>Clicking <strong>Submit Response</strong></li>
+        <li>A confirmation popup appears: <strong>"Thank You!"</strong></li>
+    </ol>
+
+    <h3>Auto-Captured Data</h3>
+    <p>The extension automatically captures respondent information without requiring manual input:</p>
+
+    <table>
+        <thead>
+            <tr><th>Data</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Email</td><td>Auto-detected from the email client interface</td></tr>
+            <tr><td>Name</td><td>Auto-detected from the email client profile</td></tr>
+            <tr><td>Timezone</td><td>Browser timezone (e.g., Asia/Kolkata)</td></tr>
+            <tr><td>Platform</td><td>Operating system (e.g., MacIntel, Win32)</td></tr>
+            <tr><td>Language</td><td>Browser language (e.g., en-US)</td></tr>
+            <tr><td>Screen Size</td><td>Display resolution (e.g., 1920x1080)</td></tr>
+            <tr><td>Page URL</td><td>Where the poll was viewed</td></tr>
+            <tr><td>Timestamp</td><td>Exact time of submission</td></tr>
+        </tbody>
+    </table>
+
+    <!-- VIEWING RESULTS -->
+    <h2 id="viewing-results">Viewing Results</h2>
+
+    <ol>
+        <li>Click the extension icon</li>
+        <li>Go to the <strong>View Results</strong> tab</li>
+        <li>Select a poll from the dropdown</li>
+    </ol>
+
+    <p>The results view shows:</p>
+    <ul>
+        <li><strong>Visual progress bars</strong> — vote distribution with percentages</li>
+        <li><strong>Vote count</strong> — per option</li>
+        <li><strong>Respondent list</strong> — name, email, vote, timestamp, and metadata</li>
+        <li><strong>Total response count</strong></li>
+    </ul>
+
+    <!-- EXPORTING -->
+    <h2 id="exporting">Exporting Data</h2>
+
+    <p>Export poll results to CSV for analysis in spreadsheets:</p>
+
+    <ol>
+        <li>Go to <strong>View Results</strong> tab</li>
+        <li>Select a poll</li>
+        <li>Click <strong>Export Results</strong></li>
+    </ol>
+
+    <p>The CSV includes:</p>
+    <pre><code>Name,Email,Response,Timestamp,Timezone,Platform,Language,Screen Size,Page URL</code></pre>
+
+    <!-- EMAIL CLIENTS -->
+    <h2 id="email-clients">Supported Email Clients</h2>
+
+    <table>
+        <thead>
+            <tr><th>Client</th><th>Insert</th><th>Respond</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Gmail</td><td>✅</td><td>✅</td><td>Full support</td></tr>
+            <tr><td>Zoho Mail</td><td>✅</td><td>✅</td><td>Uses iframe editor</td></tr>
+            <tr><td>Outlook Web</td><td>✅</td><td>✅</td><td>Full support</td></tr>
+            <tr><td>Yahoo Mail</td><td>✅</td><td>✅</td><td>Full support</td></tr>
+            <tr><td>ProtonMail</td><td>✅</td><td>✅</td><td>Full support</td></tr>
+            <tr><td>Custom Apps</td><td>✅</td><td>✅</td><td>Any contenteditable area</td></tr>
+        </tbody>
+    </table>
+
+    <!-- RICH EDITORS -->
+    <h2 id="rich-editors">Rich Text Editor Support</h2>
+
+    <table>
+        <thead>
+            <tr><th>Editor</th><th>Support</th><th>Method</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Quill.js</td><td>✅</td><td>Text preview + encoded data attribute</td></tr>
+            <tr><td>TinyMCE</td><td>✅</td><td>Direct HTML insertion</td></tr>
+            <tr><td>CKEditor</td><td>✅</td><td>Direct HTML insertion</td></tr>
+            <tr><td>Froala</td><td>✅</td><td>Direct HTML insertion</td></tr>
+            <tr><td>Draft.js</td><td>✅</td><td>Direct HTML insertion</td></tr>
+            <tr><td>ProseMirror</td><td>✅</td><td>Direct HTML insertion</td></tr>
+        </tbody>
+    </table>
+
+    <!-- CATALYST SETUP -->
+    <h2 id="catalyst-setup">Zoho Catalyst Setup</h2>
+
+    <p>The extension supports cloud storage via Zoho Catalyst for centralized poll data management.</p>
+
+    <h3>Prerequisites</h3>
+    <ul>
+        <li>A Zoho Catalyst project</li>
+        <li>OAuth Self-Client credentials with Catalyst scope</li>
+    </ul>
+
+    <h3>Required OAuth Scopes</h3>
+    <pre><code>ZohoCatalyst.tables.READ
+ZohoCatalyst.tables.rows.READ
+ZohoCatalyst.tables.rows.CREATE
+ZohoCatalyst.tables.rows.UPDATE
+ZohoCatalyst.tables.rows.DELETE
+ZohoCatalyst.tables.columns.READ</code></pre>
+
+    <h3>Connection Status</h3>
+    <p>Check your Catalyst connection in the <strong>⚙️ Settings</strong> tab. Click <strong>🔗 Test Connection</strong> to verify.</p>
+
+    <!-- DB TABLES -->
+    <h2 id="db-tables">Database Tables</h2>
+
+    <h3>Polls Table</h3>
+    <table>
+        <thead>
+            <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>poll_id</code></td><td>Text</td><td>Unique poll identifier</td></tr>
+            <tr><td><code>question</code></td><td>Text</td><td>Poll question</td></tr>
+            <tr><td><code>options_json</code></td><td>Text</td><td>JSON array of options</td></tr>
+            <tr><td><code>allow_multiple</code></td><td>Text</td><td>"true" or "false"</td></tr>
+            <tr><td><code>require_email</code></td><td>Text</td><td>"true" or "false"</td></tr>
+            <tr><td><code>creator_email</code></td><td>Text</td><td>Creator's email address</td></tr>
+            <tr><td><code>created_at</code></td><td>Text</td><td>ISO timestamp</td></tr>
+        </tbody>
+    </table>
+
+    <h3>PollResponses Table</h3>
+    <table>
+        <thead>
+            <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>poll_id</code></td><td>Text</td><td>Links to Polls table</td></tr>
+            <tr><td><code>answers_json</code></td><td>Text</td><td>JSON array of selected option IDs</td></tr>
+            <tr><td><code>respondent_name</code></td><td>Text</td><td>Auto-detected name</td></tr>
+            <tr><td><code>respondent_email</code></td><td>Text</td><td>Auto-detected email</td></tr>
+            <tr><td><code>timezone</code></td><td>Text</td><td>Respondent's timezone</td></tr>
+            <tr><td><code>platform</code></td><td>Text</td><td>OS/platform</td></tr>
+            <tr><td><code>language</code></td><td>Text</td><td>Browser language</td></tr>
+            <tr><td><code>screen_size</code></td><td>Text</td><td>Screen resolution</td></tr>
+            <tr><td><code>page_url</code></td><td>Text</td><td>URL where poll was viewed</td></tr>
+            <tr><td><code>page_title</code></td><td>Text</td><td>Page title</td></tr>
+            <tr><td><code>user_agent</code></td><td>Text</td><td>Browser user agent</td></tr>
+            <tr><td><code>submitted_at</code></td><td>Text</td><td>ISO timestamp</td></tr>
+        </tbody>
+    </table>
+
+    <!-- SYNCING -->
+    <h2 id="syncing">Syncing Data</h2>
+
+    <p>Data is automatically synced to Catalyst when:</p>
+    <ul>
+        <li>A new poll is created</li>
+        <li>A response is submitted</li>
+    </ul>
+
+    <p>You can also manually sync all local data:</p>
+    <ol>
+        <li>Go to <strong>⚙️ Settings</strong> tab</li>
+        <li>Click <strong>🔄 Sync Local Data to Cloud</strong></li>
+    </ol>
+
+    <div class="callout callout-tip">
+        <strong>Offline Support</strong>
+        If Catalyst is unavailable, data is saved locally. Sync later when the connection is restored.
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <h2 id="architecture">Architecture</h2>
+
+    <div class="diagram">
+┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+│  Popup UI   │───▶│  Background  │───▶│  Zoho Catalyst  │
+│ (popup.js)  │    │  (service    │    │  (Cloud DB)     │
+│             │    │   worker)    │    │                 │
+└─────────────┘    └──────┬───────┘    └─────────────────┘
+                          │
+                          │ chrome.storage.local
+                          │
+                   ┌──────┴───────┐
+                   │   Content    │
+                   │   Script     │
+                   │ (content.js) │
+                   └──────────────┘
+                          │
+                   ┌──────┴───────┐
+                   │  Email Page  │
+                   │  (Gmail,     │
+                   │   Zoho, etc) │
+                   └──────────────┘</div>
+
+    <h3>Components</h3>
+    <table>
+        <thead>
+            <tr><th>Component</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Popup</strong></td><td>UI for creating polls, viewing results, and settings</td></tr>
+            <tr><td><strong>Background Script</strong></td><td>Service worker for data management, storage, and Catalyst API</td></tr>
+            <tr><td><strong>Content Script</strong></td><td>Runs on email pages — handles poll insertion, submission, and rendering</td></tr>
+            <tr><td><strong>Catalyst API</strong></td><td>Cloud database integration for centralized storage</td></tr>
+        </tbody>
+    </table>
+
+    <!-- FILE STRUCTURE -->
+    <h2 id="file-structure">File Structure</h2>
+
+    <div class="file-tree">
+<span class="folder">Poll Extension/</span>
+├── <span class="file">manifest.json</span>              <span class="comment">— Extension configuration (Manifest V3)</span>
+├── <span class="folder">popup/</span>
+│   ├── <span class="file">popup.html</span>             <span class="comment">— Extension popup UI</span>
+│   ├── <span class="file">popup.css</span>              <span class="comment">— Popup styles (black & white theme)</span>
+│   └── <span class="file">popup.js</span>               <span class="comment">— Popup logic, poll creation, results</span>
+├── <span class="folder">background/</span>
+│   ├── <span class="file">background.js</span>          <span class="comment">— Service worker, message handling</span>
+│   └── <span class="file">catalyst-api.js</span>        <span class="comment">— Zoho Catalyst API client</span>
+├── <span class="folder">content/</span>
+│   ├── <span class="file">content.js</span>             <span class="comment">— Content script for email pages</span>
+│   └── <span class="file">content.css</span>            <span class="comment">— Styles for embedded polls</span>
+├── <span class="folder">api/</span>
+│   └── <span class="file">catalyst-api.js</span>        <span class="comment">— Catalyst API (copy)</span>
+├── <span class="folder">icons/</span>
+│   ├── <span class="file">icon16.png</span>
+│   ├── <span class="file">icon32.png</span>
+│   ├── <span class="file">icon48.png</span>
+│   └── <span class="file">icon128.png</span>
+└── <span class="folder">docs/</span>
+    └── <span class="file">index.html</span>             <span class="comment">— This documentation page</span>
+    </div>
+
+    <!-- DATA FLOW -->
+    <h2 id="data-flow">Data Flow</h2>
+
+    <h3>Poll Creation</h3>
+    <div class="diagram">
+User creates poll in popup
+        │
+        ▼
+Save to chrome.storage.local
+        │
+        ▼
+Save to Zoho Catalyst (async)
+        │
+        ▼
+Generate poll HTML
+        │
+        ▼
+Inject into email compose window
+        │
+        ▼
+User sends email</div>
+
+    <h3>Poll Response</h3>
+    <div class="diagram">
+Recipient opens email
+        │
+        ▼
+Content script detects poll
+        │
+        ▼
+User selects option + clicks Submit
+        │
+        ▼
+Auto-capture respondent data
+        │
+        ▼
+Send to background script
+        │
+        ▼
+Save to chrome.storage.local
+        │
+        ▼
+Save to Zoho Catalyst (async)
+        │
+        ▼
+Show confirmation popup</div>
+
+    <!-- PERMISSIONS -->
+    <h2 id="permissions">Permissions</h2>
+
+    <table>
+        <thead>
+            <tr><th>Permission</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>storage</code></td><td>Save polls and responses locally</td></tr>
+            <tr><td><code>activeTab</code></td><td>Insert polls into the active email tab</td></tr>
+            <tr><td><code>scripting</code></td><td>Execute scripts to inject polls and detect compose windows</td></tr>
+            <tr><td><code>host_permissions</code></td><td>Access email client pages for poll insertion and response handling</td></tr>
+        </tbody>
+    </table>
+
+    <!-- COMMON ISSUES -->
+    <h2 id="common-issues">Common Issues</h2>
+
+    <h3>"Extension context invalidated"</h3>
+    <p>This happens when the extension was reloaded after the email page was loaded. <strong>Solution:</strong> Refresh the email page (F5).</p>
+
+    <h3>Poll not inserting</h3>
+    <p>Make sure you have a compose window open and have clicked inside the message body before inserting.</p>
+
+    <h3>Poll shows as empty in Quill.js</h3>
+    <p>Quill.js sanitizes HTML. The extension inserts a text preview for the composer and the full interactive poll is rendered on the recipient's side.</p>
+
+    <h3>Catalyst connection failing</h3>
+    <p>Check that your refresh token has the correct scopes. Go to <a href="https://api-console.zoho.in">api-console.zoho.in</a> to regenerate tokens.</p>
+
+    <h3>Delete button not working</h3>
+    <p>The delete button only appears in compose windows. It's hidden when viewing received emails.</p>
+
+    <h3>Responses showing wrong poll name</h3>
+    <p>This occurs with older polls created before the embedded data feature. Create a new poll to ensure proper tracking.</p>
+
+    <!-- FAQ -->
+    <h2 id="faq">FAQ</h2>
+
+    <h3>Do recipients need the extension installed?</h3>
+    <p>For the full interactive experience (radio buttons, submit button), yes. Without the extension, recipients see the poll question and options as plain text.</p>
+
+    <h3>Where is data stored?</h3>
+    <p>Locally in <code>chrome.storage.local</code> and optionally in Zoho Catalyst cloud database. No third-party servers are involved.</p>
+
+    <h3>Can multiple people use the same extension?</h3>
+    <p>Yes. Each user sets their email identity, and polls are filtered by creator email. The cloud database stores all data centrally.</p>
+
+    <h3>What happens if Catalyst is down?</h3>
+    <p>Data is always saved locally first. Catalyst sync happens asynchronously. You can manually sync later using the Settings tab.</p>
+
+    <h3>Can I delete a poll?</h3>
+    <p>Yes. Go to <strong>View Results</strong>, select the poll, and click <strong>Delete Poll</strong>. This removes it from local storage.</p>
+
+    <h3>What browsers are supported?</h3>
+    <p>Chrome 88+, Microsoft Edge 88+. Firefox support requires temporary installation via <code>about:debugging</code>.</p>
+
+</main>
+
+<footer>
+    <p>Email Poll Extension v1.0.0 — Built with Manifest V3 — Last updated February 2026</p>
+</footer>
+
+<script>
+    // Highlight active nav item on scroll
+    const sections = document.querySelectorAll('h2[id], h1[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 80;
+            if (scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
